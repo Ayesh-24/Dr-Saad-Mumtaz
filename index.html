@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr Saad Mumtaz — Online Pet Consultant</title>
+<meta name="description" content="Online pet consultation with Dr Saad Mumtaz. Share your pet's details, photos and videos, consult from home, and receive clear next steps.">
+<link rel="icon" href="assets/favicon.png">
+<style>
+  :root{
+    --midnight:#0B1533; --ink-navy:#13264A; --navy-3:#1D3766;
+    --ivory:#F7F3E8; --ivory-dim:#D9DEEA; --amber:#E9B949; --amber-deep:#C9932A;
+    --mint:#91D5C2; --rose:#F6DFDA; --rose-ink:#7A2E3A;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--midnight);color:var(--ivory);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:Georgia,"Playfair Display","Times New Roman",serif;font-weight:600;line-height:1.06;margin:0}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 28px}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--amber);z-index:90}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--amber);color:var(--midnight);border:1px solid var(--amber);padding:16px 30px;border-radius:999px;font-weight:600;font-size:16px;min-height:56px;cursor:pointer;box-shadow:0 14px 34px rgba(233,185,73,.28);transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .35s var(--ease)}
+  .btn .arrow{transition:transform .35s var(--ease)}
+  .btn:hover{transform:translateY(-3px);background:#F2C75F;box-shadow:0 20px 40px rgba(233,185,73,.36)}
+  .btn:hover .arrow{transform:translateX(4px)}
+  .btn.ghost{background:rgba(247,243,232,.06);color:var(--ivory);border-color:rgba(247,243,232,.4);box-shadow:none;backdrop-filter:blur(6px)}
+  .btn.ghost:hover{background:rgba(247,243,232,.14)}
+  header{position:fixed;top:0;left:0;right:0;z-index:80;transition:background .45s var(--ease),box-shadow .45s var(--ease)}
+  header.scrolled{background:rgba(11,21,51,.86);backdrop-filter:blur(14px);box-shadow:0 14px 36px rgba(0,0,0,.30)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+  .brand{display:flex;align-items:center;gap:12px;min-height:48px}
+  .brand img{width:46px;height:46px;object-fit:contain;filter:brightness(0) invert(1)}
+  .brand .name{font-family:Georgia,serif;font-size:20px;line-height:1.05}
+  .brand .tag{font-size:12.5px;color:var(--mint);letter-spacing:.02em}
+  nav.links{display:flex;gap:30px;font-size:15px;font-weight:500}
+  nav.links a{padding:9px 2px;border-bottom:2px solid transparent;transition:border-color .3s var(--ease),color .3s var(--ease)}
+  nav.links a:hover{border-color:var(--amber);color:#fff}
+  .nav .btn{padding:11px 22px;min-height:46px}
+  .menu-btn{display:none;background:rgba(247,243,232,.1);color:var(--ivory);border:1px solid rgba(247,243,232,.35);border-radius:50%;width:48px;height:48px;font-size:19px;cursor:pointer}
+  @keyframes riseIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.012)}}
+  @keyframes haloPulse{0%,100%{opacity:.85}50%{opacity:1}}
+  @keyframes hintBob{0%,100%{transform:translate(-50%,0);opacity:.8}50%{transform:translate(-50%,8px);opacity:1}}
+  @keyframes floatObj{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}
+  @keyframes pawPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+  .hero-in{opacity:0;animation:riseIn 1s var(--ease) forwards}
+  .d1{animation-delay:.1s}.d2{animation-delay:.26s}.d3{animation-delay:.44s}.d4{animation-delay:.62s}.d5{animation-delay:.8s}
+  .reveal{opacity:0;transform:translateY(38px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--rd,0s)}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ===== Chapter 1: cinematic cover ===== */
+  .runway{height:250vh;position:relative}
+  .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--midnight)}
+  .layer{position:absolute;inset:0;will-change:transform,opacity}
+  .layer-bg{background:
+    radial-gradient(900px 620px at 76% 42%,rgba(233,185,73,.20),transparent 62%),
+    radial-gradient(1100px 800px at 18% 8%,rgba(29,55,102,.85),transparent 65%),
+    radial-gradient(700px 520px at 88% 92%,rgba(145,213,194,.10),transparent 60%),
+    linear-gradient(160deg,var(--ink-navy) 0%,var(--midnight) 58%,#070E24 100%)}
+  .layer-bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(247,243,232,.14) 1.2px,transparent 1.3px);background-size:34px 34px;opacity:.35;mask-image:linear-gradient(115deg,transparent 30%,#000 78%)}
+  .halo{position:absolute;right:4%;top:8%;width:min(640px,58vw);aspect-ratio:1;border-radius:50%;border:2px solid rgba(233,185,73,.5);box-shadow:0 0 90px rgba(233,185,73,.30),inset 0 0 90px rgba(233,185,73,.16);animation:haloPulse 6s ease-in-out infinite}
+  .halo::after{content:"";position:absolute;inset:26px;border-radius:50%;border:1.5px dashed rgba(247,243,232,.35)}
+  .big-paw{position:absolute;left:-70px;bottom:-60px;font-size:340px;line-height:1;color:rgba(247,243,232,.045);transform:rotate(-18deg);user-select:none}
+  .layer-pets{display:flex;align-items:flex-end;justify-content:flex-end;pointer-events:none}
+  .pets-wrap{position:relative;width:min(760px,62vw);margin-right:1.5vw;margin-bottom:-1.5vh}
+  .pets-wrap::after{content:"";position:absolute;left:8%;right:8%;bottom:1.5%;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(6px)}
+  .pets-wrap img{position:relative;z-index:1;width:100%;animation:breathe 7s ease-in-out infinite;filter:drop-shadow(0 24px 34px rgba(0,0,0,.35))}
+  .layer-fg{pointer-events:none}
+  .fg-shape{position:absolute;bottom:-16vh;width:52vw;height:52vh;border-radius:50%;filter:blur(2px)}
+  .fg-left{left:-20vw;background:radial-gradient(closest-side,rgba(19,38,74,.96),rgba(19,38,74,0) 72%)}
+  .fg-right{right:-22vw;background:radial-gradient(closest-side,rgba(7,14,36,.97),rgba(7,14,36,0) 72%)}
+  .fg-leaf{position:absolute;font-size:44px;opacity:.5;filter:blur(1.4px)}
+  .hero-copy{position:absolute;z-index:5;left:0;right:0;top:50%;transform:translateY(-52%);will-change:transform,opacity}
+  .hero-copy .inner{max-width:640px}
+  .wordmark{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .wordmark img{width:58px;height:58px;object-fit:contain;filter:brightness(0) invert(1)}
+  .wordmark .wm-name{font-family:Georgia,serif;font-size:27px;line-height:1.05}
+  .wordmark .wm-tag{color:var(--mint);font-size:14.5px;letter-spacing:.06em;text-transform:uppercase}
+  .hero-copy h1{font-size:clamp(46px,6.2vw,84px);margin-bottom:24px;text-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .hero-copy h1 .gold{color:var(--amber)}
+  .hero-copy .lead{font-size:19px;color:var(--ivory-dim);max-width:520px;margin-bottom:34px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+  .non-emergency{display:inline-flex;gap:9px;align-items:center;background:rgba(246,223,218,.12);border:1px solid rgba(246,223,218,.4);color:#F3D9D2;border-radius:999px;padding:9px 17px;font-size:14px;font-weight:500}
+  .non-emergency i{font-style:normal;animation:pawPulse 2.6s ease-in-out infinite}
+  .scroll-hint{position:absolute;z-index:6;left:50%;bottom:30px;transform:translateX(-50%);text-align:center;color:var(--ivory-dim);font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;animation:hintBob 2.4s ease-in-out infinite}
+  .chapter-tag{position:absolute;z-index:6;right:34px;top:110px;writing-mode:vertical-rl;letter-spacing:.32em;text-transform:uppercase;font-size:12.5px;color:rgba(247,243,232,.55)}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header id="siteHeader"><div class="wrap nav">
+  <a class="brand" href="#top" aria-label="Dr Saad Mumtaz — Online Pet Consultant, back to top"><img src="assets/logo-icon.png" alt=""><span><span class="name">Dr Saad Mumtaz</span><br><span class="tag">Online Pet Consultant</span></span></a>
+  <nav class="links" id="navLinks" aria-label="Main navigation"><a href="#services">Services</a><a href="#how">How it works</a><a href="#prepare">Prepare</a><a href="#faq">Questions</a></nav>
+  <a class="btn" href="#book">Book a consultation <span class="arrow" aria-hidden="true">→</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+</div></header>
+<main id="top">
+  <div class="runway" id="runway">
+    <div class="stage" id="stage">
+      <div class="layer layer-bg" id="layerBg" aria-hidden="true"><div class="halo" id="halo"></div><div class="big-paw">🐾</div></div>
+      <div class="layer layer-pets" id="layerPets" aria-hidden="true"><div class="pets-wrap"><img src="assets/pets-cutout.webp" alt=""></div></div>
+      <div class="layer layer-fg" id="layerFg" aria-hidden="true">
+        <div class="fg-shape fg-left" id="fgLeft"></div><div class="fg-shape fg-right" id="fgRight"></div>
+        <span class="fg-leaf" style="left:3%;bottom:16%">🌿</span><span class="fg-leaf" style="right:2%;bottom:26%;font-size:34px">🌿</span>
+      </div>
+      <div class="hero-copy" id="heroCopy"><div class="wrap"><div class="inner">
+        <div class="wordmark hero-in d1"><img src="assets/logo-icon.png" alt=""><span><span class="wm-name">Dr Saad Mumtaz</span><br><span class="wm-tag">Online Pet Consultant</span></span></div>
+        <h1 class="hero-in d2">Your pet’s health, <span class="gold">guided from home.</span></h1>
+        <p class="lead hero-in d3">Share your pet’s details, photos and videos, consult online by chat or video, and receive clear next steps — calm guidance without a stressful clinic trip for every small worry.</p>
+        <div class="hero-cta hero-in d4"><a class="btn" href="#book">Book a consultation <span class="arrow" aria-hidden="true">→</span></a><a class="btn ghost" href="#services">Explore services</a></div>
+        <span class="non-emergency hero-in d5"><i aria-hidden="true">🐾</i> Non-emergency consultations only</span>
+      </div></div></div>
+      <div class="chapter-tag" aria-hidden="true">Chapter 01 — Welcome</div>
+      <div class="scroll-hint" id="scrollHint" aria-hidden="true">Scroll<br>↓</div>
+    </div>
+  </div>
+<style>
+  section{padding:110px 0;scroll-margin-top:90px;position:relative}
+  .kicker{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:20px}
+  .kicker::before{content:"🐾";font-size:13px;animation:pawPulse 3s ease-in-out infinite}
+  .section-head{max-width:760px;margin-bottom:56px}
+  .section-head h2{font-size:clamp(38px,4.6vw,60px);margin-bottom:18px}
+  .section-head p{font-size:18px}
+  /* Chapter 2 services — ivory stage, depth cards */
+  .services{background:var(--ivory);color:var(--midnight);border-radius:44px 44px 0 0;margin-top:-44px;z-index:7;box-shadow:0 -30px 70px rgba(0,0,0,.45)}
+  .services .kicker{background:#F3E3B8;color:#7A5A10}
+  .services .section-head p{color:#46536E}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;perspective:1200px}
+  .card{background:#fff;border:1px solid #E7DFCB;border-radius:26px;padding:34px 30px;box-shadow:0 18px 40px rgba(19,38,74,.10);transition:transform .5s var(--ease),box-shadow .5s var(--ease);transform-style:preserve-3d;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--amber),var(--mint));transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
+  .card:hover{transform:translateY(-10px) rotateX(3deg) rotateY(-3deg);box-shadow:0 34px 60px rgba(19,38,74,.18)}
+  .card:hover::before{transform:scaleX(1)}
+  .card .icon{width:62px;height:62px;border-radius:19px;background:var(--ink-navy);display:flex;align-items:center;justify-content:center;font-size:29px;margin-bottom:20px;box-shadow:0 12px 24px rgba(19,38,74,.28);transition:transform .5s var(--ease)}
+  .card:hover .icon{transform:translateZ(30px) rotate(-6deg) scale(1.07)}
+  .card h3{font-size:24px;color:var(--ink-navy);margin-bottom:10px}
+  .card p{color:#46536E;font-size:16px}
+  .card .num{position:absolute;top:22px;right:26px;font-family:Georgia,serif;font-size:19px;color:#C9BFA4}
+  /* Chapter 3 how it works */
+  .how{background:linear-gradient(180deg,var(--ivory) 0,#EFE8D6 100%);color:var(--midnight);padding-top:30px}
+  .how-panel{background:linear-gradient(150deg,var(--ink-navy),var(--midnight) 70%);color:var(--ivory);border-radius:40px;padding:64px 56px;position:relative;overflow:hidden;box-shadow:0 40px 80px rgba(11,21,51,.35)}
+  .how-panel::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(233,185,73,.22),transparent);right:-160px;top:-200px}
+  .how .kicker{background:rgba(145,213,194,.16);color:var(--mint)}
+  .how .section-head h2{color:#fff}
+  .how .section-head p{color:var(--ivory-dim)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;position:relative;z-index:1}
+  .step-line{position:absolute;top:37px;left:6%;right:6%;height:2px;background:rgba(247,243,232,.16)}
+  .step-line i{display:block;height:100%;width:0;background:var(--amber);transition:width 1.8s var(--ease)}
+  .how-panel.inview .step-line i{width:100%}
+  .step{position:relative}
+  .step .bubble{width:74px;height:74px;border-radius:50%;background:var(--amber);color:var(--midnight);font-family:Georgia,serif;font-size:30px;display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 16px 34px rgba(233,185,73,.35);position:relative;z-index:1;transition:transform .5s var(--ease)}
+  .step:hover .bubble{transform:translateY(-7px) scale(1.06)}
+  .step h3{font-size:25px;color:#fff;margin-bottom:10px}
+  .step p{color:var(--ivory-dim);font-size:16px}
+  /* Chapter 4 prepare */
+  .prepare{background:#EFE8D6;color:var(--midnight)}
+  .prepare .kicker{background:#D8EFE6;color:#1E6B57}
+  .prepare .section-head p{color:#46536E}
+  .prepare-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .checklist li{display:flex;gap:13px;background:rgba(255,255,255,.82);border:1px solid #E2D8BE;border-radius:17px;padding:17px 20px;font-size:16.5px;box-shadow:0 10px 24px rgba(19,38,74,.07);transition:transform .4s var(--ease),border-color .4s var(--ease)}
+  .checklist li:hover{transform:translateX(7px);border-color:var(--amber)}
+  .check{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--amber);color:var(--midnight);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;margin-top:2px}
+  .prepare-visual{position:relative;background:linear-gradient(160deg,var(--ink-navy),var(--midnight));border-radius:36px;padding:44px 34px 0;overflow:hidden;box-shadow:0 36px 70px rgba(11,21,51,.32)}
+  .prepare-visual::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:2px solid rgba(233,185,73,.45);box-shadow:0 0 70px rgba(233,185,73,.25);left:50%;top:38px;transform:translateX(-50%)}
+  .prepare-visual img{position:relative;z-index:1;width:min(430px,92%);margin:0 auto;animation:breathe 8s ease-in-out infinite}
+  .care-obj{position:absolute;z-index:2;background:rgba(247,243,232,.96);color:var(--midnight);border-radius:15px;padding:10px 15px;font-size:14px;font-weight:600;box-shadow:0 16px 32px rgba(0,0,0,.28);animation:floatObj 5.6s ease-in-out infinite}
+  .care-obj.o1{top:34px;left:26px}.care-obj.o2{top:110px;right:24px;animation-delay:-1.8s}.care-obj.o3{bottom:120px;left:22px;animation-delay:-3.4s}
+  /* Chapter 5 faq + booking */
+  .finale{background:linear-gradient(180deg,#EFE8D6,var(--ivory) 240px);color:var(--midnight)}
+  .finale .kicker{background:#F3E3B8;color:#7A5A10}
+  .finale .section-head p{color:#46536E}
+  .faq{display:grid;gap:14px;max-width:880px}
+  details{background:#fff;border:1px solid #E7DFCB;border-radius:18px;padding:4px 24px;box-shadow:0 10px 26px rgba(19,38,74,.06);transition:border-color .35s var(--ease)}
+  details:hover{border-color:var(--amber)}
+  summary{cursor:pointer;font-weight:600;color:var(--ink-navy);font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 0;min-height:54px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:25px;font-weight:400;color:var(--amber-deep);transition:transform .35s var(--ease)}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding:0 0 19px;color:#46536E}
+  .emergency-full{margin-top:26px;max-width:880px;background:var(--rose);border:1px solid #E2B7AE;color:var(--rose-ink);border-radius:18px;padding:19px 23px;font-size:16px}
+  .booking{margin-top:84px;background:linear-gradient(155deg,var(--ink-navy),var(--midnight) 72%);border-radius:44px;padding:68px 60px;color:var(--ivory);position:relative;overflow:hidden;box-shadow:0 44px 90px rgba(11,21,51,.4)}
+  .booking::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;border:1.5px dashed rgba(233,185,73,.35);left:-240px;top:-240px}
+  .booking::after{content:"";position:absolute;width:460px;height:460px;border-radius:50%;background:radial-gradient(closest-side,rgba(145,213,194,.16),transparent);right:-150px;bottom:-190px}
+  .booking-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;position:relative;z-index:1;align-items:start}
+  .booking h2{font-size:clamp(36px,4.4vw,56px);color:#fff;margin-bottom:18px}
+  .booking .lead{color:var(--ivory-dim);font-size:17.5px;margin-bottom:26px}
+  .booking-info img{width:200px;margin-bottom:24px}
+  .contact-lines{display:grid;gap:12px}
+  .contact-lines div{background:rgba(247,243,232,.07);border:1px solid rgba(247,243,232,.16);border-radius:16px;padding:16px 19px}
+  .contact-lines b{display:block}
+  .placeholder{color:#A9B7CF}
+  form{background:var(--ivory);color:var(--midnight);border-radius:30px;padding:36px;box-shadow:0 34px 70px rgba(0,0,0,.35)}
+  form h3{font-size:26px;color:var(--ink-navy);margin-bottom:6px}
+  .preview-tag{display:inline-block;background:var(--rose);border:1px solid #E2B7AE;color:var(--rose-ink);border-radius:999px;padding:5px 14px;font-size:13.5px;font-weight:600;margin-bottom:15px}
+  form .sub{color:#46536E;font-size:15px;margin-bottom:24px}
+  .field{margin-bottom:17px}
+  label{display:block;font-weight:600;font-size:15px;margin-bottom:8px;color:var(--ink-navy)}
+  input,select,textarea{width:100%;padding:13px 15px;border:1.5px solid #DAD2BA;border-radius:13px;font:inherit;font-size:16px;background:#fff;color:var(--midnight);min-height:52px;transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(233,185,73,.3)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{border:1.5px solid #DAD2BA;background:#fff;border-radius:999px;padding:10px 16px;font-size:15px;cursor:pointer;color:var(--ink-navy);min-height:44px;transition:all .3s var(--ease)}
+  .chip:hover{transform:translateY(-2px);border-color:var(--amber)}
+  .chip.active{background:var(--amber);border-color:var(--amber);color:var(--midnight);font-weight:600}
+  .form-msg{display:none;margin-top:18px;background:#F6EBCB;border:1px solid #E3CF9F;color:#5C4310;border-radius:13px;padding:16px 18px;font-size:15.5px;animation:riseIn .5s var(--ease)}
+  footer{background:#070E24;color:#A9B7CF;padding:48px 0}
+  .foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:center}
+  .foot img{width:165px}
+  .foot small{display:block;margin-top:8px;color:#7E8FAD}
+  .foot a{padding:8px 2px;display:inline-block}
+  .foot a:hover{color:#fff}
+  #backTop{position:fixed;right:22px;bottom:22px;width:52px;height:52px;border-radius:50%;border:none;background:var(--amber);color:var(--midnight);font-size:21px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(14px);transition:all .4s var(--ease);z-index:70;box-shadow:0 16px 32px rgba(0,0,0,.35)}
+  #backTop.show{opacity:1;pointer-events:auto;transform:none}
+  #backTop:hover{transform:translateY(-3px)}
+  @media (max-width:1020px){
+    .cards{grid-template-columns:1fr 1fr}
+    .pets-wrap{width:min(620px,72vw)}
+  }
+  @media (max-width:860px){
+    nav.links{display:none;position:absolute;top:calc(100% + 8px);left:20px;right:20px;background:rgba(11,21,51,.97);border:1px solid rgba(247,243,232,.2);border-radius:22px;flex-direction:column;padding:14px 22px;gap:2px;box-shadow:0 24px 44px rgba(0,0,0,.4)}
+    nav.links.open{display:flex}
+    nav.links a{padding:13px 4px;font-size:17px}
+    .menu-btn{display:block}
+    .nav .btn{display:none}
+    .hero-copy{top:102px;transform:none}
+    .hero-copy .inner{max-width:100%}
+    .hero-copy h1{font-size:40px;margin-bottom:16px}
+    .hero-copy .lead{font-size:16px;margin-bottom:20px}
+    .wordmark .wm-name{font-size:23px}
+    .layer-pets{justify-content:center}
+    .pets-wrap{width:min(400px,86vw);margin-right:0}
+    .halo{right:50%;transform:translateX(50%);top:auto;bottom:6%;width:88vw}
+    .chapter-tag{display:none}
+    .cards,.steps,.prepare-grid,.booking-grid{grid-template-columns:1fr}
+    .step-line{display:none}
+    section{padding:72px 0}
+    .how-panel,.booking{padding:44px 26px;border-radius:32px}
+    .services{border-radius:32px 32px 0 0}
+  }
+  @media (max-width:520px){
+    .cards,.row{grid-template-columns:1fr}
+    .hero-cta .btn{width:100%;justify-content:center}
+    form{padding:27px 22px}
+    .brand .name{font-size:17px}
+    .care-obj{font-size:12.5px;padding:8px 11px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .runway{height:auto}
+    .stage{position:relative;height:100svh;min-height:640px}
+    .hero-in,.reveal{opacity:1;transform:none}
+    .pets-wrap img,.prepare-visual img,.care-obj,.halo,.scroll-hint{animation:none}
+    #progress{display:none}
+  }
+
+  /* Chewy-style care features (adapted) */
+  .pathways{background:#EFE8D6;color:var(--midnight);padding-top:20px}
+  .pathways .kicker{background:#D8EFE6;color:#1E6B57}
+  .pathways .section-head p{color:#46536E}
+  .benefit-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:30px}
+  .benefit{background:rgba(255,255,255,.85);border:1px solid #E2D8BE;border-radius:18px;padding:20px;display:flex;gap:13px;align-items:flex-start;box-shadow:0 10px 24px rgba(19,38,74,.06)}
+  .benefit .bic{font-size:25px}
+  .benefit b{display:block;color:var(--ink-navy);font-size:16px}
+  .benefit span{color:#46536E;font-size:14.5px}
+  .path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .path-card{border-radius:28px;padding:36px 30px;position:relative;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+  .path-card:hover{transform:translateY(-9px)}
+  .path-card.chat{background:linear-gradient(155deg,var(--ink-navy),var(--midnight));color:var(--ivory);box-shadow:0 30px 60px rgba(11,21,51,.32)}
+  .path-card.video{background:#fff;border:1px solid #E7DFCB;color:var(--midnight);box-shadow:0 18px 40px rgba(19,38,74,.10)}
+  .path-card.clinic{background:linear-gradient(155deg,#F3E3B8,#EAD9A8);color:var(--midnight);box-shadow:0 18px 40px rgba(19,38,74,.12)}
+  .path-card .pic{font-size:42px;margin-bottom:18px;display:block}
+  .path-card h3{font-size:26px;margin-bottom:11px}
+  .path-card.chat h3{color:#fff}
+  .path-card p{font-size:16px;margin-bottom:22px}
+  .path-card.chat p{color:var(--ivory-dim)}
+  .path-card.video p,.path-card.clinic p{color:#46536E}
+  .path-card ul{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:9px;font-size:15px}
+  .path-card li::before{content:"✓ ";color:var(--amber-deep);font-weight:700}
+  .path-card.chat li::before{color:var(--amber)}
+  .quick-issues{margin-top:38px;background:rgba(255,255,255,.7);border:1px solid #E2D8BE;border-radius:24px;padding:28px}
+  .quick-issues h3{font-size:23px;color:var(--ink-navy);margin-bottom:8px}
+  .quick-issues p{color:#46536E;margin-bottom:18px;font-size:15.5px}
+  .issue-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .issue-chip{border:1.5px solid #DAD2BA;background:#fff;border-radius:999px;padding:11px 18px;font-size:15px;cursor:pointer;color:var(--ink-navy);min-height:46px;transition:all .3s var(--ease)}
+  .issue-chip:hover{transform:translateY(-3px);border-color:var(--amber);background:#FBF3DC}
+  .scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:880px;margin-top:26px}
+  .scope-card{border-radius:20px;padding:26px}
+  .scope-card.can{background:#E4F2EC;border:1px solid #BFE0D2}
+  .scope-card.cant{background:#F6E8E4;border:1px solid #E8C6BC}
+  .scope-card h3{font-size:21px;color:var(--ink-navy);margin-bottom:13px}
+  .scope-card ul{margin:0;padding-left:20px;color:#3E4A63;display:grid;gap:8px;font-size:15.5px}
+  /* Guided chat — replies on WhatsApp widget */
+  #chatFab{position:fixed;right:22px;bottom:88px;z-index:75;display:inline-flex;align-items:center;gap:9px;background:var(--ink-navy);color:#fff;border:1px solid rgba(247,243,232,.35);border-radius:999px;padding:14px 22px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 18px 38px rgba(11,21,51,.4);transition:transform .35s var(--ease),background .35s var(--ease)}
+  #chatFab:hover{transform:translateY(-3px);background:var(--navy-3)}
+  #chatFab .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);animation:pawPulse 2.4s ease-in-out infinite}
+  #chatPanel{position:fixed;right:22px;bottom:88px;z-index:76;width:min(390px,calc(100vw - 32px));background:var(--ivory);color:var(--midnight);border-radius:26px;box-shadow:0 36px 80px rgba(11,21,51,.45);overflow:hidden;opacity:0;pointer-events:none;transform:translateY(22px) scale(.97);transition:all .45s var(--ease)}
+  #chatPanel.open{opacity:1;pointer-events:auto;transform:none}
+  .chat-head{background:linear-gradient(150deg,var(--ink-navy),var(--midnight));color:#fff;padding:20px 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .chat-head b{font-family:Georgia,serif;font-size:19px;display:block}
+  .chat-head span{color:var(--mint);font-size:13px}
+  #chatClose{background:rgba(247,243,232,.14);border:1px solid rgba(247,243,232,.3);color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:16px;flex:0 0 auto}
+  .chat-body{padding:20px;max-height:46vh;overflow-y:auto;display:grid;gap:12px}
+  .bubble-msg{max-width:86%;padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.5;animation:riseIn .45s var(--ease)}
+  .bubble-msg.bot{background:#fff;border:1px solid #E7DFCB;border-bottom-left-radius:6px;justify-self:start}
+  .bubble-msg.me{background:var(--ink-navy);color:#fff;border-bottom-right-radius:6px;justify-self:end}
+  .chat-opts{display:flex;flex-wrap:wrap;gap:9px;padding:0 20px 20px}
+  .chat-opt{border:1.5px solid #DAD2BA;background:#fff;border-radius:999px;padding:10px 16px;font:inherit;font-size:14.5px;cursor:pointer;color:var(--ink-navy);min-height:44px;transition:all .3s var(--ease)}
+  .chat-opt:hover{border-color:var(--amber);background:#FBF3DC;transform:translateY(-2px)}
+  .chat-note{padding:0 20px 18px;color:#6B7690;font-size:12.5px}
+  @media (max-width:1020px){.benefit-strip{grid-template-columns:1fr 1fr}}
+  @media (max-width:860px){.path-grid,.scope-grid{grid-template-columns:1fr}}
+  @media (max-width:520px){.benefit-strip{grid-template-columns:1fr}}
+</style>
+
+<section class="services" id="services"><div class="wrap">
+  <div class="section-head reveal"><span class="kicker">Chapter 02 — Services</span><h2>Care for the concerns<br>you notice first</h2><p>Six everyday topics where online guidance helps you understand what is happening, what to watch, and what to do next.</p></div>
+  <div class="cards" id="serviceCards"></div>
+</div></section>
+
+<section class="how" id="how"><div class="wrap">
+  <div class="how-panel reveal" id="howPanel">
+    <div class="section-head" style="margin-bottom:52px"><span class="kicker">Chapter 03 — How it works</span><h2>Three steps, from home</h2><p>No waiting room, no stressful travel — just a calm conversation about your pet.</p></div>
+    <div class="steps">
+      <div class="step-line" aria-hidden="true"><i></i></div>
+      <article class="step reveal" style="--rd:.05s"><div class="bubble">1</div><h3>Share details and photos</h3><p>Tell us about your pet and the concern, with clear photos or a short video in good light.</p></article>
+      <article class="step reveal" style="--rd:.2s"><div class="bubble">2</div><h3>Talk online</h3><p>Chat or video call with Dr Saad Mumtaz at the agreed time and ask everything on your mind.</p></article>
+      <article class="step reveal" style="--rd:.35s"><div class="bubble">3</div><h3>Receive clear next steps</h3><p>Home care, what to watch, and honest advice if an in-person examination is needed.</p></article>
+    </div>
+  </div>
+</div></section>
+
+
+<section class="pathways" id="pathways"><div class="wrap">
+  <div class="section-head reveal"><span class="kicker">Choose your care</span><h2>Chat, video, or clinic —<br>the right path for your pet</h2><p>Start online from home. If your pet needs hands-on care, you will be guided to the clinic with clear next steps.</p></div>
+  <div class="benefit-strip">
+    <div class="benefit reveal"><span class="bic">🏠</span><span><b>From home</b><span>No travel stress for your pet</span></span></div>
+    <div class="benefit reveal" style="--rd:.08s"><span class="bic">📸</span><span><b>Photos and videos</b><span>Show the concern, not just describe it</span></span></div>
+    <div class="benefit reveal" style="--rd:.16s"><span class="bic">🧭</span><span><b>Clear next steps</b><span>Know what to do and what to watch</span></span></div>
+    <div class="benefit reveal" style="--rd:.24s"><span class="bic">🤝</span><span><b>Honest referral</b><span>Clinic advice when online is not enough</span></span></div>
+  </div>
+  <div class="path-grid">
+    <article class="path-card chat reveal"><span class="pic">💬</span><h3>Chat consultation</h3><p>Message your concern, share photos or a short video, and receive guidance in the chat.</p><ul><li>Everyday health and behaviour questions</li><li>Photo and video sharing</li><li>Urgency guidance</li></ul><button class="btn" type="button" data-open-chat>Start chat preview <span class="arrow" aria-hidden="true">→</span></button></article>
+    <article class="path-card video reveal" style="--rd:.12s"><span class="pic">🎥</span><h3>Video consultation</h3><p>Talk face to face online at an agreed time and show your pet live on camera.</p><ul><li>See movement, breathing and behaviour</li><li>Ask everything on your mind</li><li>Personalised care plan</li></ul><a class="btn" href="#book">Book a consultation <span class="arrow" aria-hidden="true">→</span></a></article>
+    <article class="path-card clinic reveal" style="--rd:.24s"><span class="pic">🏥</span><h3>In-person care</h3><p>Some concerns need hands-on examination, tests or treatment at a clinic.</p><ul><li>Honest advice when a visit is needed</li><li>What to ask for at the clinic</li><li>Emergency guidance</li></ul><a class="btn" href="#faq">When to visit a clinic <span class="arrow" aria-hidden="true">→</span></a></article>
+  </div>
+  <div class="quick-issues reveal">
+    <h3>Common issues pet parents ask about</h3>
+    <p>Tap an issue and it will be selected in the booking form for you.</p>
+    <div class="issue-chips" id="issueChips"></div>
+  </div>
+</div></section>
+
+<section class="prepare" id="prepare"><div class="wrap">
+  <div class="prepare-grid">
+    <div>
+      <div class="section-head reveal" style="margin-bottom:36px"><span class="kicker">Chapter 04 — Prepare</span><h2>Keep these ready</h2><p>A little preparation makes the consultation much more useful.</p></div>
+      <ul class="checklist">
+        <li class="reveal" style="--rd:.02s"><span class="check" aria-hidden="true">✓</span> Pet’s age, breed and approximate weight</li>
+        <li class="reveal" style="--rd:.1s"><span class="check" aria-hidden="true">✓</span> When the concern started, and what has changed</li>
+        <li class="reveal" style="--rd:.18s"><span class="check" aria-hidden="true">✓</span> Current medicines, food and treats</li>
+        <li class="reveal" style="--rd:.26s"><span class="check" aria-hidden="true">✓</span> Useful photos or a short video in good light</li>
+        <li class="reveal" style="--rd:.34s"><span class="check" aria-hidden="true">✓</span> Vaccination record, if you have it</li>
+      </ul>
+    </div>
+    <div class="prepare-visual reveal" style="--rd:.15s">
+      <span class="care-obj o1">📸 Clear photos</span>
+      <span class="care-obj o2">💊 Medicines list</span>
+      <span class="care-obj o3">📋 Vaccination record</span>
+      <img src="assets/pets-cutout.webp" alt="Illustration of a friendly dog and cat sitting side by side">
+    </div>
+  </div>
+</div></section>
+
+<section class="finale" id="faq"><div class="wrap">
+  <div class="section-head reveal"><span class="kicker">Chapter 05 — Questions</span><h2>Common questions</h2><p>Honest answers about what online consultation can — and cannot — do.</p></div>
+  <div class="faq">
+    <details class="reveal"><summary>Is an online consultation enough for my pet?</summary><p>For many everyday concerns, guidance, diet and behaviour questions, yes. Online guidance has limits, though: some concerns need an in-person examination or tests. If yours does, you will be advised to visit a clinic — and told exactly what to get checked.</p></details>
+    <details class="reveal" style="--rd:.08s"><summary>Which pets can I consult about?</summary><p>Mainly dogs and cats. For other pets, send a message first and ask — if it is outside the scope of online guidance, you will be told before booking.</p></details>
+    <details class="reveal" style="--rd:.16s"><summary>How do I book?</summary><p>Use the booking form below or message on WhatsApp at 0309 9757428. You will receive a confirmed time in reply before your session.</p></details>
+    <details class="reveal" style="--rd:.24s"><summary>What if it is an emergency?</summary><p>Do not wait for an online reply. Difficulty breathing, collapse, heavy bleeding, seizures, or suspected poisoning need the nearest vet clinic immediately. This is not an emergency service.</p></details>
+  </div>
+  
+  <div class="scope-grid">
+    <div class="scope-card can reveal"><h3>✓ Online consultation can help with</h3><ul><li>Everyday health, diet and behaviour guidance</li><li>Understanding symptoms and urgency</li><li>Home-care steps and what to watch</li><li>Deciding if a clinic visit is needed</li></ul></div>
+    <div class="scope-card cant reveal" style="--rd:.1s"><h3>✕ Online consultation cannot</h3><ul><li>Replace a hands-on physical examination</li><li>Run blood tests, X-rays or other diagnostics</li><li>Handle emergencies — visit a clinic immediately</li><li>Guarantee a diagnosis without examination</li></ul></div>
+  </div>
+
+  <div class="emergency-full reveal" role="note"><strong>Emergency note:</strong> online consultation is for non-emergency concerns. If your pet is in distress, bleeding, struggling to breathe, or may have eaten something poisonous, go to the nearest veterinary clinic immediately.</div>
+
+  <div class="booking" id="book">
+    <div class="booking-grid">
+      <div class="booking-info reveal">
+        <img src="assets/logo-lockup-white.png" alt="Dr Saad Mumtaz — Online Pet Consultant">
+        <h2>Tell us about your pet</h2>
+        <p class="lead">Fill in the booking request and it will open in WhatsApp, ready to send. We will reply with a confirmed time.</p>
+        <div class="contact-lines">
+          <div><b>WhatsApp</b> <a href="https://wa.me/923099757428" target="_blank" rel="noopener">0309 9757428</a></div>
+          <div><b>Email</b> <a href="mailto:saadmumtaz9999@gmail.com">saadmumtaz9999@gmail.com</a></div>
+          <div><b>Instagram</b> <a href="https://www.instagram.com/the_saad_121" target="_blank" rel="noopener">@the_saad_121</a></div>
+          <div><b>Consultation hours</b> Monday to Saturday, 10:00 am – 6:00 pm</div>
+        </div>
+      </div>
+      <form id="bookForm" class="reveal" style="--rd:.15s" aria-describedby="formNote">
+        <span class="preview-tag" style="background:#E4F2EC;border-color:#BFE0D2;color:#1E6B57">Booking via WhatsApp</span>
+        <h3>Booking request</h3>
+        <p class="sub" id="formNote">Submitting opens WhatsApp with your details filled in — just press send there. Nothing is stored on this website.</p>
+        <div class="row">
+          <div class="field"><label for="owner">Your name</label><input id="owner" name="owner" autocomplete="name" required placeholder="e.g. Ahmed Khan"></div>
+          <div class="field"><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="03xx xxxxxxx"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="petType">Pet type</label><select id="petType" name="petType"><option>Dog</option><option>Cat</option><option>Other</option></select></div>
+          <div class="field"><label for="petAge">Pet age</label><input id="petAge" name="petAge" placeholder="e.g. 2 years"></div>
+        </div>
+        <div class="field"><label id="concernLabel">What is the concern?</label><div class="chips" id="chips" role="group" aria-labelledby="concernLabel"></div></div>
+        <div class="field"><label for="details">Message <span style="font-weight:400;color:#46536E">(optional)</span></label><textarea id="details" name="details" rows="4" placeholder="What changed, and since when?"></textarea></div>
+        <button class="btn" type="submit" style="width:100%;justify-content:center">Send booking on WhatsApp <span class="arrow" aria-hidden="true">→</span></button>
+        <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap foot">
+  <div><img src="assets/logo-lockup-white.png" alt="Dr Saad Mumtaz — Online Pet Consultant"><small>Online guidance for dogs and cats. Not an emergency service — for emergencies, visit the nearest vet clinic.</small></div>
+  <nav aria-label="Footer navigation"><a href="#services">Services</a> &nbsp;·&nbsp; <a href="#how">How it works</a> &nbsp;·&nbsp; <a href="#book">Book</a> &nbsp;·&nbsp; <a href="https://wa.me/923099757428" target="_blank" rel="noopener">WhatsApp</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/the_saad_121" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp; <a href="mailto:saadmumtaz9999@gmail.com">Email</a><small>© 2026 Dr Saad Mumtaz. All rights reserved.</small></nav>
+</div></footer>
+
+<button id="chatFab" type="button" aria-haspopup="dialog" aria-controls="chatPanel"><span class="dot" aria-hidden="true"></span> 💬 Chat with us</button>
+<div id="chatPanel" role="dialog" aria-label="Guided consultation chat preview" aria-hidden="true">
+  <div class="chat-head"><span><b>Dr Saad Mumtaz</b><span>Guided chat — replies on WhatsApp</span></span><button id="chatClose" type="button" aria-label="Close chat">✕</button></div>
+  <div class="chat-body" id="chatBody" aria-live="polite"></div>
+  <div class="chat-opts" id="chatOpts"></div>
+  <p class="chat-note">This guided chat prepares your request and does not diagnose. Nothing is stored on this website. For emergencies, visit the nearest vet clinic immediately.</p>
+</div>
+<button id="backTop" aria-label="Back to top">↑</button>
+<script>
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const services=[
+    {icon:'🩺',title:'General health',desc:'Not eating, low energy, coughing, sneezing or just “not themselves” — talk it through and know what to watch, and what needs a clinic visit.'},
+    {icon:'🥗',title:'Nutrition and weight',desc:'Food choices, portion sizes, weight gain or loss, and diet plans for puppies, kittens and senior pets.'},
+    {icon:'✨',title:'Skin, coat and allergies',desc:'Itching, hair fall, rashes, ear problems and seasonal allergies — assessed better with clear photos in good light.'},
+    {icon:'🌀',title:'Stomach and digestion',desc:'Vomiting, loose stool, constipation and appetite changes — what is normal, what is not, and what to do next.'},
+    {icon:'💬',title:'Behaviour guidance',desc:'Anxiety, aggression, litter or toilet issues, excessive barking and new-pet settling-in problems.'},
+    {icon:'🛡️',title:'Vaccination and deworming',desc:'Schedules, due dates and what your pet actually needs — based on age, lifestyle and previous record.'}
+  ];
+  const cardsBox=document.getElementById('serviceCards');
+  services.forEach((s,i)=>{
+    const el=document.createElement('article');
+    el.className='card reveal';
+    el.style.setProperty('--rd',(i%3*0.13+Math.floor(i/3)*0.08)+'s');
+    el.innerHTML='<span class="num">0'+(i+1)+'</span><div class="icon" aria-hidden="true">'+s.icon+'</div><h3>'+s.title+'</h3><p>'+s.desc+'</p>';
+    cardsBox.appendChild(el);
+  });
+  const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+  function setMenu(open){navLinks.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');menuBtn.textContent=open?'✕':'☰';}
+  menuBtn.addEventListener('click',()=>setMenu(!navLinks.classList.contains('open')));
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
+
+  const header=document.getElementById('siteHeader');
+  const progress=document.getElementById('progress');
+  const backTop=document.getElementById('backTop');
+  const runway=document.getElementById('runway');
+  const layerBg=document.getElementById('layerBg');
+  const layerPets=document.getElementById('layerPets');
+  const halo=document.getElementById('halo');
+  const fgLeft=document.getElementById('fgLeft');
+  const fgRight=document.getElementById('fgRight');
+  const heroCopy=document.getElementById('heroCopy');
+  const scrollHint=document.getElementById('scrollHint');
+  let pointerX=0,pointerY=0,ticking=false;
+  const clamp01=v=>Math.min(1,Math.max(0,v));
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  function render(){
+    ticking=false;
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+    header.classList.toggle('scrolled',window.scrollY>40);
+    backTop.classList.toggle('show',window.scrollY>700);
+    if(reducedMotion)return;
+    const total=runway.offsetHeight-window.innerHeight;
+    const p=total>0?clamp01(window.scrollY/total):0;
+    const ease=p*p*(3-2*p);
+    // Dolly-zoom: background pulls back while pets push toward camera
+    layerBg.style.transform='scale('+lerp(1.16,1,ease)+') translate('+(pointerX*-12)+'px,'+(pointerY*-8-ease*30)+'px)';
+    halo.style.scale=String(lerp(1,1.35,ease));
+    layerPets.style.transform='scale('+lerp(1,1.2,ease)+') translate('+(pointerX*16+ease*40)+'px,'+(pointerY*10+ease*56)+'px)';
+    layerPets.style.opacity=String(1-clamp01((p-.82)/.18));
+    // Foreground shapes part like curtains
+    fgLeft.style.transform='translateX('+(-ease*46)+'vw) scale('+lerp(1,1.25,ease)+')';
+    fgRight.style.transform='translateX('+(ease*46)+'vw) scale('+lerp(1,1.25,ease)+')';
+    // Title drifts up and dissolves
+    const copyOut=clamp01((p-.18)/.55);
+    heroCopy.style.transform='translateY(calc(-52% - '+(copyOut*150)+'px))';
+    if(window.innerWidth<=860)heroCopy.style.transform='translateY('+(-copyOut*120)+'px)';
+    heroCopy.style.opacity=String(1-copyOut);
+    heroCopy.style.pointerEvents=copyOut>.6?'none':'auto';
+    scrollHint.style.opacity=String(1-clamp01(p/.12));
+  }
+  function requestRender(){if(!ticking){ticking=true;requestAnimationFrame(render);}}
+  window.addEventListener('scroll',requestRender,{passive:true});
+  window.addEventListener('resize',requestRender);
+  if(!reducedMotion&&window.matchMedia('(pointer:fine)').matches){
+    document.getElementById('stage').addEventListener('mousemove',e=>{
+      pointerX=e.clientX/window.innerWidth-.5;
+      pointerY=e.clientY/window.innerHeight-.5;
+      requestRender();
+    });
+  }
+  render();
+  backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:reducedMotion?'auto':'smooth'}));
+
+  const revealEls=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window&&!reducedMotion){
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          if(entry.target.id==='howPanel')entry.target.classList.add('inview');
+          io.unobserve(entry.target);
+        }
+      });
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(el=>io.observe(el));
+  }else{
+    revealEls.forEach(el=>el.classList.add('visible'));
+    document.getElementById('howPanel').classList.add('inview');
+  }
+
+  const chipsBox=document.getElementById('chips');
+  let selectedConcern='';
+  ['General health','Nutrition and weight','Skin, coat and allergies','Stomach and digestion','Behaviour guidance','Vaccination and deworming','Other'].forEach(label=>{
+    const ch=document.createElement('button');
+    ch.type='button';ch.className='chip';ch.textContent=label;ch.setAttribute('aria-pressed','false');
+    ch.addEventListener('click',()=>{
+      const was=selectedConcern===label;
+      selectedConcern=was?'':label;
+      chipsBox.querySelectorAll('.chip').forEach(x=>{
+        const on=x.textContent.trim()===selectedConcern;
+        x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));
+      });
+    });
+    chipsBox.appendChild(ch);
+  });
+
+  if(!reducedMotion){
+    document.querySelectorAll('details').forEach(d=>{
+      const summary=d.querySelector('summary');
+      summary.addEventListener('click',e=>{
+        e.preventDefault();
+        if(d.open){
+          const h=d.offsetHeight;
+          d.animate([{height:h+'px'},{height:summary.offsetHeight+8+'px'}],{duration:330,easing:'cubic-bezier(.22,.61,.36,1)'}).onfinish=()=>{d.open=false;};
+        }else{
+          d.open=true;const h=d.offsetHeight;
+          d.animate([{height:summary.offsetHeight+8+'px'},{height:h+'px'}],{duration:370,easing:'cubic-bezier(.22,.61,.36,1)'});
+        }
+      });
+    });
+  }
+
+
+  // Common-issue quick chips -> booking concern
+  const issueMap=[['Itching and skin problems','Skin, coat and allergies'],['Not eating well','General health'],['Weight gain or loss','Nutrition and weight'],['Vomiting or loose stool','Stomach and digestion'],['Anxiety or behaviour change','Behaviour guidance'],['Vaccination due','Vaccination and deworming'],['Ear irritation','General health'],['New puppy or kitten care','General health']];
+  const issueBox=document.getElementById('issueChips');
+  issueMap.forEach(([label,concern])=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='issue-chip';b.textContent=label;
+    b.addEventListener('click',()=>{
+      selectedConcern=concern;
+      chipsBox.querySelectorAll('.chip').forEach(x=>{
+        const on=x.textContent.trim()===concern;
+        x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));
+      });
+      document.getElementById('book').scrollIntoView({behavior:reducedMotion?'auto':'smooth'});
+    });
+    issueBox.appendChild(b);
+  });
+
+  // Guided chat intake preview
+  const chatFab=document.getElementById('chatFab');
+  const chatPanel=document.getElementById('chatPanel');
+  const chatBody=document.getElementById('chatBody');
+  const chatOpts=document.getElementById('chatOpts');
+  const chatState={pet:'',concern:'',since:''};
+  function addMsg(text,who){
+    const d=document.createElement('div');
+    d.className='bubble-msg '+who;d.textContent=text;
+    chatBody.appendChild(d);chatBody.scrollTop=chatBody.scrollHeight;
+  }
+  function setOpts(opts){
+    chatOpts.innerHTML='';
+    opts.forEach(([label,fn])=>{
+      const b=document.createElement('button');
+      b.type='button';b.className='chat-opt';b.textContent=label;
+      b.addEventListener('click',()=>{addMsg(label,'me');chatOpts.innerHTML='';setTimeout(fn,reducedMotion?0:420);});
+      chatOpts.appendChild(b);
+    });
+  }
+  function chatStep1(){
+    addMsg('Assalam-o-Alaikum! I will help you prepare your consultation request. Is your pet a dog or a cat?','bot');
+    setOpts([['🐶 Dog',()=>{chatState.pet='Dog';chatStep2();}],['🐱 Cat',()=>{chatState.pet='Cat';chatStep2();}],['Other pet',()=>{chatState.pet='Other';chatStep2();}]]);
+  }
+  function chatStep2(){
+    addMsg('What is the main concern for your '+chatState.pet.toLowerCase()+'?','bot');
+    setOpts(services.map(s=>[s.icon+' '+s.title,()=>{chatState.concern=s.title;chatStep3();}]));
+  }
+  function chatStep3(){
+    addMsg('Since when have you noticed this?','bot');
+    setOpts([['Today',()=>{chatState.since='today';chatStep4();}],['A few days',()=>{chatState.since='a few days';chatStep4();}],['More than a week',()=>{chatState.since='more than a week';chatStep4();}]]);
+  }
+  function chatStep4(){
+    addMsg('Thank you. Your request is ready: '+chatState.pet+', '+chatState.concern.toLowerCase()+', noticed since '+chatState.since+'. Please also keep clear photos or a short video ready to share on WhatsApp. This chat does not diagnose — Dr Saad will guide you in the consultation.','bot');
+    setOpts([['Send on WhatsApp',()=>{const text='Assalam-o-Alaikum Dr Saad, I would like an online consultation for my '+chatState.pet.toLowerCase()+'. Concern: '+chatState.concern+'. Noticed since: '+chatState.since+'.';window.open('https://wa.me/923099757428?text='+encodeURIComponent(text),'_blank');}],['Book this consultation',()=>{
+      selectedConcern=chatState.concern;
+      chipsBox.querySelectorAll('.chip').forEach(x=>{
+        const on=x.textContent.trim()===chatState.concern;
+        x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));
+      });
+      const pt=document.getElementById('petType');if(pt)pt.value=chatState.pet;
+      closeChat();
+      document.getElementById('book').scrollIntoView({behavior:reducedMotion?'auto':'smooth'});
+    }],['Start again',()=>{chatBody.innerHTML='';chatStep1();}]]);
+  }
+  let chatStarted=false;
+  function openChat(){
+    chatPanel.classList.add('open');chatPanel.setAttribute('aria-hidden','false');
+    chatFab.style.display='none';
+    if(!chatStarted){chatStarted=true;chatStep1();}
+    document.getElementById('chatClose').focus();
+  }
+  function closeChat(){
+    chatPanel.classList.remove('open');chatPanel.setAttribute('aria-hidden','true');
+    chatFab.style.display='';chatFab.focus();
+  }
+  chatFab.addEventListener('click',openChat);
+  document.getElementById('chatClose').addEventListener('click',closeChat);
+  document.querySelectorAll('[data-open-chat]').forEach(b=>b.addEventListener('click',openChat));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chatPanel.classList.contains('open'))closeChat();});
+
+  document.getElementById('bookForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=document.getElementById('owner').value.trim();
+    const phone=document.getElementById('phone').value.trim();
+    const pet=document.getElementById('petType').value;
+    const age=document.getElementById('petAge').value.trim();
+    const details=document.getElementById('details').value.trim();
+    const lines=['Assalam-o-Alaikum Dr Saad, I would like to book an online consultation.','Name: '+name,'WhatsApp: '+phone,'Pet: '+pet+(age?' ('+age+')':'')];
+    if(selectedConcern)lines.push('Concern: '+selectedConcern);
+    if(details)lines.push('Details: '+details);
+    const msg=document.getElementById('formMsg');
+    msg.style.display='block';
+    msg.textContent='Opening WhatsApp with your booking request — just press send there to confirm.';
+    window.open('https://wa.me/923099757428?text='+encodeURIComponent(lines.join('\n')),'_blank');
+  });
+</script>
+</body>
+</html>
