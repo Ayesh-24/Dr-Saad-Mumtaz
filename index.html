@@ -408,7 +408,7 @@
       <form id="bookForm" class="reveal" style="--rd:.15s" aria-describedby="formNote">
         <span class="preview-tag" style="background:#E4F2EC;border-color:#BFE0D2;color:#1E6B57">Booking via WhatsApp</span>
         <h3>Booking request</h3>
-        <p class="sub" id="formNote">Submitting opens WhatsApp with your details filled in — just press send there. Nothing is stored on this website.</p>
+        <p class="sub" id="formNote">Submitting saves your booking and opens WhatsApp with your details filled in — just press send there to confirm.</p>
         <div class="row">
           <div class="field"><label for="owner">Your name</label><input id="owner" name="owner" autocomplete="name" required placeholder="e.g. Ahmed Khan"></div>
           <div class="field"><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="03xx xxxxxxx"></div>
@@ -656,7 +656,8 @@
     if(details)lines.push('Details: '+details);
     const msg=document.getElementById('formMsg');
     msg.style.display='block';
-    msg.textContent='Opening WhatsApp with your booking request — just press send there to confirm.';
+    msg.textContent='Saving your booking and opening WhatsApp — just press send there to confirm.';
+    fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,petType:pet,petAge:age,concern:selectedConcern||'',details})}).catch(()=>{});
     window.open('https://wa.me/923099757428?text='+encodeURIComponent(lines.join('\n')),'_blank');
   });
 </script>

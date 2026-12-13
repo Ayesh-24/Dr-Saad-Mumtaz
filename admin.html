@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bookings — Dr Saad Mumtaz Admin</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root{--navy:#0B1533;--ink:#13264A;--ivory:#F7F3E8;--amber:#E9B949;--mint:#91D5C2}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--ivory);color:var(--navy)}
+header{background:var(--navy);color:var(--ivory);padding:20px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{width:44px;height:44px;border-radius:50%}
+header h1{font-size:20px;margin:0}
+header span{opacity:.75;font-size:14px}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+.card{background:#fff;border:1px solid #e7dfc9;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 6px 24px rgba(11,21,51,.06)}
+label{display:block;font-weight:600;margin-bottom:8px}
+input[type=password]{width:100%;padding:12px 14px;border:1px solid #cfc6a8;border-radius:10px;font-size:16px}
+button{background:var(--amber);border:0;color:var(--navy);font-weight:700;padding:12px 20px;border-radius:999px;cursor:pointer;font-size:15px}
+button.ghost{background:#fff;border:1px solid #cfc6a8}
+button.small{padding:7px 14px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.booking{display:grid;grid-template-columns:1fr auto;gap:8px 16px}
+.booking h3{margin:0;font-size:17px}
+.meta{color:#4a5570;font-size:14px;line-height:1.6}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:700;text-transform:capitalize}
+.pending{background:#fdf0d0;color:#8a6508}.confirmed{background:#d9f2e7;color:#14654a}
+.done{background:#e2e8f5;color:#33477a}.cancelled{background:#fbe0e0;color:#8f2b2b}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+a.wa{color:#14654a;font-weight:700;text-decoration:none}
+#msg{margin:14px 0;font-weight:600}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.stat{background:var(--ink);color:var(--ivory);border-radius:14px;padding:14px 20px;min-width:120px}
+.stat b{font-size:24px;display:block;color:var(--amber)}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/logo-icon.png" alt="">
+  <div><h1>Dr Saad Mumtaz — Bookings</h1><span>Admin panel · Monday to Saturday, 10:00 am – 6:00 pm</span></div>
+</header>
+<main>
+  <div class="card" id="loginCard">
+    <label for="pw">Admin password</label>
+    <div class="row">
+      <input type="password" id="pw" placeholder="Enter admin password" style="flex:1;min-width:220px">
+      <button id="loginBtn" type="button">View bookings</button>
+    </div>
+    <div id="msg"></div>
+  </div>
+  <div id="panel" style="display:none">
+    <div class="stats" id="stats"></div>
+    <div class="row" style="margin-bottom:16px">
+      <button class="ghost small" id="refreshBtn" type="button">Refresh</button>
+      <button class="ghost small" id="logoutBtn" type="button">Log out</button>
+    </div>
+    <div id="list"></div>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let pw=sessionStorage.getItem('drsaad_admin')||'';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(method,body){
+  const r=await fetch('/api/bookings',{method,headers:{'Content-Type':'application/json','x-admin-password':pw},body:body?JSON.stringify(body):undefined});
+  return {status:r.status,data:await r.json().catch(()=>({}))};
+}
+async function load(){
+  const {status,data}=await api('GET');
+  if(status===401){$('msg').textContent='Wrong password.';return false;}
+  if(status===503){$('msg').textContent='Database is not connected yet.';return false;}
+  if(!data.ok){$('msg').textContent='Could not load bookings.';return false;}
+  sessionStorage.setItem('drsaad_admin',pw);
+  $('loginCard').style.display='none';$('panel').style.display='block';
+  const bs=data.bookings;
+  const count=s=>bs.filter(b=>b.status===s).length;
+  $('stats').innerHTML=[['Total',bs.length],['Pending',count('pending')],['Confirmed',count('confirmed')],['Done',count('done')]]
+    .map(([k,v])=>'<div class="stat"><b>'+v+'</b>'+k+'</div>').join('');
+  $('list').innerHTML=bs.length?bs.map(b=>{
+    const when=new Date(b.createdAt).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+    const wa='https://wa.me/'+String(b.phone).replace(/\D/g,'').replace(/^0/,'92');
+    return '<div class="card booking"><div><h3>'+esc(b.name)+' <span class="badge '+esc(b.status)+'">'+esc(b.status)+'</span></h3>'
+      +'<div class="meta">'+esc(b.petType)+(b.petAge?' · '+esc(b.petAge):'')+(b.concern?' · '+esc(b.concern):'')+'<br>'
+      +esc(b.phone)+' · <a class="wa" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a> · '+when
+      +(b.details?'<br>'+esc(b.details):'')+'</div>'
+      +'<div class="actions">'
+      +['confirmed','done','cancelled','pending'].map(s=>'<button class="ghost small" data-id="'+b._id+'" data-status="'+s+'">'+s+'</button>').join('')
+      +'<button class="ghost small" data-del="'+b._id+'">Delete</button></div></div></div>';
+  }).join(''):'<div class="card">No bookings yet.</div>';
+  document.querySelectorAll('[data-status]').forEach(btn=>btn.onclick=async()=>{await api('PATCH',{id:btn.dataset.id,status:btn.dataset.status});load();});
+  document.querySelectorAll('[data-del]').forEach(btn=>btn.onclick=async()=>{if(confirm('Delete this booking?')){await api('DELETE',{id:btn.dataset.del});load();}});
+  return true;
+}
+$('loginBtn').onclick=()=>{pw=$('pw').value;load();};
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
+$('refreshBtn').onclick=load;
+$('logoutBtn').onclick=()=>{sessionStorage.removeItem('drsaad_admin');location.reload();};
+if(pw)load();
+</script>
+</body>
+</html>
